@@ -1,0 +1,228 @@
+
+cabal-version: 1.12
+
+-- This file has been generated from package.yaml by hpack version 0.38.0.
+--
+-- see: https://github.com/sol/hpack
+
+name:           talkify-platform-be
+version:        0.1.0.0
+description:    Core backend service of Talkify platform
+homepage:       https://github.com/amareshwar3/Talkify#readme
+bug-reports:    https://github.com/amareshwar3/Talkify/issues
+author:         Amareshwar
+maintainer:     amareshwaranampally@gmail.com
+copyright:      2024 Amareshwar
+build-type:     Simple
+extra-source-files:
+  README.md
+  CHANGELOG.md
+
+source-repository head
+  type: git
+  location: https://github.com/amareshwar3/Talkify
+
+library
+  exposed-modules:
+      Platform.Admin.DB
+      Platform.Admin.Handler
+      Platform.Admin.Types
+      Platform.API
+      Platform.Auth.Handler
+      Platform.Auth.Types
+      Platform.Comment.DB
+      Platform.Comment.Handler
+      Platform.Comment.Types
+      Platform.Comment.Utils
+      Platform.Common.AppM
+      Platform.Common.DB
+      Platform.Common.Haxl
+      Platform.Common.Middleware
+      Platform.Common.Types
+      Platform.Common.Utils
+      Platform.Community.DB
+      Platform.Community.Handler
+      Platform.Community.Types
+      Platform.Core
+      Platform.DB.Functions
+      Platform.DB.Marshaller
+      Platform.DB.Model
+      Platform.DB.Table
+      Platform.Email
+      Platform.Handler
+      Platform.Haxl.DataSource
+      Platform.Log
+      Platform.Orville.Helper
+      Platform.User.DB
+      Platform.User.Handler
+      Platform.User.Thread.DB
+      Platform.User.Thread.Handler
+      Platform.User.Thread.Types
+      Platform.User.Thread.VoteThread.DB
+      Platform.User.Thread.VoteThread.Handler
+      Platform.User.Thread.VoteThread.Types
+      Platform.User.Types
+    other-modules:
+      Paths_talkify_platform_be
+  hs-source-dirs:
+      src
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints
+  build-depends:
+      aeson
+    , async
+    , base >=4.7 && <5
+    , bytestring
+    , containers
+    , dhall
+    , directory
+    , fast-logger
+    , filepath
+    , google-cloud-storage
+    , hashable
+    , haxl
+    , hedgehog
+    , hoauth2
+    , hoauth2-providers
+    , http-api-data
+    , http-conduit
+    , http-media
+    , http-types
+    , mtl
+    , orville-postgresql
+    , password
+    , random
+    , req
+    , servant-auth-server
+    , servant-multipart
+    , servant-server
+    , sqlite-simple
+    , string-interpolate
+    , text
+    , time
+    , transformers
+    , unix
+    , unliftio
+    , uri-bytestring
+    , uuid
+    , wai
+    , wai-cors
+    , wai-rate-limit
+    , warp
+  default-language: Haskell2010
+
+
+executable talkify-platform-be-exe
+  main-is: Main.hs
+  other-modules:
+      Paths_talkify_platform_be
+  hs-source-dirs:
+      app
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      aeson
+    , async
+    , base >=4.7 && <5
+    , bytestring
+    , containers
+    , dhall
+    , directory
+    , fast-logger
+    , filepath
+    , google-cloud-storage
+    , hashable
+    , talkify-platform-be
+    , haxl
+    , hedgehog
+    , hoauth2
+    , hoauth2-providers
+    , http-api-data
+    , http-conduit
+    , http-media
+    , http-types
+    , mtl
+    , orville-postgresql
+    , password
+    , random
+    , req
+    , servant-auth-server
+    , servant-multipart
+    , servant-server
+    , sqlite-simple
+    , string-interpolate
+    , text
+    , time
+    , transformers
+    , unix
+    , unliftio
+    , uri-bytestring
+    , uuid
+    , wai
+    , wai-cors
+    , wai-rate-limit
+    , warp
+  default-language: Haskell2010
+
+
+test-suite talkify-platform-be-test
+  type: exitcode-stdio-1.0
+  main-is: Spec.hs
+  other-modules:
+      TestApp.Admin
+      TestApp.Auth
+      TestApp.Comment
+      TestApp.Community
+      TestApp.SampleData
+      TestApp.Thread
+      TestApp.Users
+      TestAppConfig
+      Paths_talkify_platform_be
+  hs-source-dirs:
+      test
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      aeson
+    , async
+    , base >=4.7 && <5
+    , bytestring
+    , containers
+    , dhall
+    , directory
+    , fast-logger
+    , filepath
+    , google-cloud-storage
+    , hashable
+    , talkify-platform-be
+    , haxl
+    , hedgehog
+    , hoauth2
+    , hoauth2-providers
+    , http-api-data
+    , http-conduit
+    , http-media
+    , http-types
+    , mtl
+    , orville-postgresql
+    , password
+    , random
+    , req
+    , servant-auth-server
+    , servant-multipart
+    , servant-server
+    , sqlite-simple
+    , string-interpolate
+    , tasty
+    , tasty-hedgehog
+    , tasty-hunit
+    , tasty-wai
+    , text
+    , time
+    , transformers
+    , unix
+    , unliftio
+    , uri-bytestring
+    , uuid
+    , wai
+    , wai-cors
+    , wai-rate-limit
+    , warp
+  default-language: Haskell2010
